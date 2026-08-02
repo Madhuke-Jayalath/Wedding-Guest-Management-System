@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Wedding Guest Management</title>
+    <link rel="stylesheet" href="assets/css/common.css">
+    <link rel="stylesheet" href="assets/css/dashboard.css">
+    <link rel="stylesheet" href="assets/css/guest.css">
+    <!-- Chart.js CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <h2>WGMS</h2>
+            </div>
+            <ul class="nav-links">
+                <li><a href="dashboard.html" class="active">Dashboard</a></li>
+                <li><a href="guests.html">Guests</a></li>
+                <li><a href="analytics.html">Analytics</a></li>
+                <li><a href="reports.html">Reports & Export</a></li>
+            </ul>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="topbar">
+                <div class="page-title"><h2>Dashboard Overview</h2></div>
+                <div class="user-profile">
+                    <span id="userNameDisplay">User</span>
+                    <button id="logoutBtn" class="logout-btn">Logout</button>
+                </div>
+            </header>
+
+            <div class="content-wrapper">
+                <!-- Metrics Grid Cards -->
+                <div class="metrics-grid">
+                    <div class="metric-card">
+                        <h3>Total Families</h3>
+                        <div class="value" id="mTotalFamilies">0</div>
+                    </div>
+                    <div class="metric-card">
+                        <h3>Total Guests</h3>
+                        <div class="value" id="mTotalGuests">0</div>
+                    </div>
+                    <div class="metric-card">
+                        <h3>Adults / Children</h3>
+                        <div class="value" id="mDemographics">0 / 0</div>
+                    </div>
+                    <div class="metric-card">
+                        <h3>Confirmed RSVP</h3>
+                        <div class="value" id="mConfirmed">0</div>
+                    </div>
+                    <div class="metric-card">
+                        <h3>Pending RSVP</h3>
+                        <div class="value" id="mPending">0</div>
+                    </div>
+                    <div class="metric-card">
+                        <h3>Added This Week</h3>
+                        <div class="value" id="mThisWeek">0</div>
+                    </div>
+                </div>
+
+                <!-- Charts Grid -->
+                <div class="charts-grid">
+                    <div class="chart-card">
+                        <h4>RSVP Status Breakdown</h4>
+                        <div class="chart-container">
+                            <canvas id="rsvpChart"></canvas>
+                        </div>
+                    </div>
+                    <div class="chart-card">
+                        <h4>Guest Additions (Last 7 Days)</h4>
+                        <div class="chart-container">
+                            <canvas id="timelineChart"></canvas>
+                        </div>
+                    </div>
+                    <div class="chart-card">
+                        <h4>Demographics (Adults vs Children)</h4>
+                        <div class="chart-container">
+                            <canvas id="demographicsChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Recent Guests Table -->
+                <h3 class="section-title">Recently Added Families</h3>
+                <div class="recent-section">
+                    <table class="data-table" id="recentTable">
+                        <thead>
+                            <tr>
+                                <th>Inv Code</th>
+                                <th>Family Name</th>
+                                <th>Contact Person</th>
+                                <th>Phone</th>
+                                <th>Total Members</th>
+                                <th>RSVP</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <!-- Populated by JS -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Logic -->
+    <script type="module" src="assets/js/dashboard.js"></script>
+</body>
+</html>

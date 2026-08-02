@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Analytics - Wedding Guest Management</title>
+    <link rel="stylesheet" href="assets/css/common.css">
+    <link rel="stylesheet" href="assets/css/dashboard.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <h2>WGMS</h2>
+            </div>
+            <ul class="nav-links">
+                <li><a href="dashboard.html">Dashboard</a></li>
+                <li><a href="guests.html">Guests</a></li>
+                <li><a href="analytics.html" class="active">Analytics</a></li>
+                <li><a href="reports.html">Reports & Export</a></li>
+            </ul>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="topbar">
+                <div class="page-title"><h2>Advanced Analytics</h2></div>
+                <div class="user-profile">
+                    <span id="userNameDisplay">User</span>
+                    <button id="logoutBtn" class="logout-btn">Logout</button>
+                </div>
+            </header>
+
+            <div class="content-wrapper">
+                <div class="charts-grid">
+                    <div class="chart-card" style="height: 400px;">
+                        <h4>RSVP Response Methods</h4>
+                        <div class="chart-container">
+                            <canvas id="methodsChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Logic -->
+    <script type="module">
+        import { API } from './assets/js/api.js';
+        import { Session } from './assets/js/session.js';
+        import { ChartHelper } from './assets/js/chart.js';
+        import { Toast } from './popup.js';
+
+        Session.enforceAuth();
+        document.getElementById('userNameDisplay').textContent = Session.getUser().username;
+        document.getElementById('logoutBtn').addEventListener('click', () => { Session.clearSession(); window.location.reload(); });
+
+        document.addEventListener('DOMContentLoaded', async () => {
+            try {
+                const data = await API.post('getAnalytics');
+                ChartHelper.createDoughnutChart('methodsChart', data.methods.labels, data.methods.data);
+            } catch (e) {
+                Toast.show('error', 'Failed to load analytics: ' + e.message);
+            }
+        });
+    </script>
+</body>
+</html>
